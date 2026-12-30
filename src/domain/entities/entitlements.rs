@@ -21,7 +21,7 @@ impl EntitlementId {
         self.0
     }
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, sqlx::Type, serde::Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, sqlx::Type, serde::Deserialize, serde::Serialize)]
 #[sqlx(transparent)]
 #[serde(transparent)]
 pub struct TierId(Uuid);
@@ -44,7 +44,7 @@ pub struct Entitlement {
     tiers: Vec<Tier>,
 }
 
-#[derive(serde::Deserialize)]
+#[derive(serde::Deserialize, serde::Serialize)]
 pub struct Tier {
     id: TierId,
     entitlement_id: Uuid,
